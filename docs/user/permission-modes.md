@@ -31,11 +31,12 @@ When an agent below **Full access** opens a PR using T3 Code's built-in pull req
 
 Providers enforce permissions differently, and some read-only actions proceed even in **Supervised**:
 
-- **Auto mode**: Supported by Codex, Claude, Grok Build, Antigravity (account-dependent; falls back to Supervised if unavailable), Muse Code, fx, and GitHub Copilot. Providers without an equivalent (including OpenCode) fall back to asking.
+- **Auto mode**: Supported by Codex, Claude, Grok Build, Antigravity (account-dependent; steps down to Auto-accept edits if unavailable), Muse Code, fx, and GitHub Copilot. OpenCode has no equivalent and asks for approval.
+- **Unsupported modes**: A thread set to a mode its provider does not offer runs in the broadest mode the provider does offer that grants no more access, and in Supervised when there is none.
 - **Claude** can block dangerous commands or ask even in Full access. Replying during an approval declines it with your feedback. Check **Needs you** for blocked work.
-- **Codex** follows managed sandbox restrictions. If Full access becomes unavailable an existing thread can run Supervised instead. Network restrictions can still prompt.
+- **Codex** follows managed sandbox restrictions. If Full access becomes unavailable an existing thread steps down to the broadest mode still allowed, Supervised when only read-only is. Network restrictions can still prompt.
 - **Grok Build**: Restricted modes enable the SDK sandbox where supported. See the [Windows permission limits](./providers-grok.md#capabilities-and-limits).
-- **fx**: No **Auto-accept edits**; **Full access** requires fx 0.0.14+ (otherwise falls back to Supervised).
+- **fx**: No **Auto-accept edits**; **Full access** requires fx 0.0.14+ (otherwise runs in the broadest mode fx offers).
 - **Muse Code**: No **Auto-accept edits** (falls back to Supervised).
 - **Kiro**: Only **Supervised** and **Full access** (other modes fall back to Supervised). In Supervised, Kiro also asks you to review turn file changes; see [Kiro](./providers-kiro.md#permission-modes).
 - **Antigravity**: May still send native approval prompts in **Full access**.

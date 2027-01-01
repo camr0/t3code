@@ -277,7 +277,7 @@ it.effect("leaves a provider instance's own GitHub token in charge of its agents
 );
 
 it.layer(layerTest)("RuntimePolicyV2", (it) => {
-  it.effect("runs a mode the provider does not offer in Supervised", () =>
+  it.effect("runs a mode the provider does not offer in the broadest one it does", () =>
     Effect.gen(function* () {
       const policy = yield* RuntimePolicy.RuntimePolicyV2;
       const now = yield* DateTime.now;
@@ -290,6 +290,7 @@ it.layer(layerTest)("RuntimePolicyV2", (it) => {
           .pipe(Effect.map((resolved) => resolved.runtimeMode));
 
       assert.equal(yield* modeFor(grokInstanceId, "auto-accept-edits"), "approval-required");
+      assert.equal(yield* modeFor(antigravityInstanceId, "auto"), "auto-accept-edits");
       assert.equal(yield* modeFor(grokInstanceId, "auto"), "auto");
       assert.equal(yield* modeFor(grokInstanceId, "full-access"), "full-access");
       assert.equal(yield* modeFor(providerInstanceId, "auto-accept-edits"), "auto-accept-edits");

@@ -34,6 +34,11 @@ describe("draftSupportedRuntimeModes", () => {
     const modes = draftSupportedRuntimeModes(undefined, [supervisedOnly, noAuto], providers);
     expect(resolveCompatibleRuntimeMode("auto", modes).mode).toBe("approval-required");
   });
+
+  it("steps Auto down to Auto-accept edits on a provider without Auto", () => {
+    const pi = ["approval-required", "auto-accept-edits", "full-access"] as const;
+    expect(resolveCompatibleRuntimeMode("auto", pi).mode).toBe("auto-accept-edits");
+  });
 });
 
 describe("draftRuntimeModeLimitsInstance", () => {
