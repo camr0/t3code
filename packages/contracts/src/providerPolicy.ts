@@ -42,6 +42,27 @@ const RUNTIME_MODE_RANK: Record<RuntimeMode, number> = {
 export const isRuntimeModeAbove = (mode: RuntimeMode, ceiling: RuntimeMode | undefined): boolean =>
   ceiling !== undefined && RUNTIME_MODE_RANK[mode] > RUNTIME_MODE_RANK[ceiling];
 
+/**
+ * The mode a thread set to `mode` runs in on a provider offering `supported`: `mode` itself, else
+ * the broadest offered mode that grants no more, else the narrowest mode. No list offers every mode.
+ */
+export const broadestRuntimeModeWithin = (
+  mode: RuntimeMode,
+  supported: ReadonlyArray<RuntimeMode> | undefined,
+): RuntimeMode => {
+  if (supported === undefined || supported.length === 0 || supported.includes(mode)) return mode;
+  let best: RuntimeMode = "approval-required";
+  for (const candidate of supported) {
+    if (
+      !isRuntimeModeAbove(candidate, mode) &&
+      RUNTIME_MODE_RANK[candidate] > RUNTIME_MODE_RANK[best]
+    ) {
+      best = candidate;
+    }
+  }
+  return best;
+};
+
 export const ProviderInteractionMode = Schema.Literals(["default", "plan"]);
 export type ProviderInteractionMode = typeof ProviderInteractionMode.Type;
 export const DEFAULT_PROVIDER_INTERACTION_MODE: ProviderInteractionMode = "default";
