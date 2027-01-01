@@ -65,7 +65,7 @@ export function resolveRuntimeMode(
     return Effect.fail(
       new OrchestratorMcpFailure({
         code: "invalid_request",
-        message: `Provider ${target?.modelSelection.instanceId} does not offer runtime mode ${resolved}, so it would run as approval-required. Use one of: ${supported.join(", ")}.`,
+        message: `Provider ${target?.modelSelection.instanceId} does not offer runtime mode ${resolved}, so it would run as ${broadestRuntimeModeWithin(resolved, supported)}. Use one of: ${supported.join(", ")}.`,
       }),
     );
   }

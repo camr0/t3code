@@ -306,7 +306,7 @@ const RUNTIME_MODES_WITHOUT_AUTO = [
   "full-access",
 ] as const;
 
-/** Auto is offered only where the session advertises agy's own Auto; elsewhere it runs Supervised. */
+/** Auto is offered only where the session advertises agy's own Auto; elsewhere a thread set to Auto steps down to Auto-accept edits. */
 function antigravityRuntimeModes(
   sessionSetupResult: AcpSessionRuntime.AcpSessionRuntimeStartResult["sessionSetupResult"],
 ): ReadonlyArray<RuntimeMode> {

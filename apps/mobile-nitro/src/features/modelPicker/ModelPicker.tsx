@@ -17,7 +17,7 @@ import { managedRuntimeModeDenial } from "@t3tools/contracts/managedPolicy";
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { broadestRuntimeModeWithin, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import {
   getProviderOptionCurrentLabel,
@@ -646,9 +646,14 @@ function OptionsCardView(props: { readonly state: OptionsState; readonly bottomI
   const { state } = props;
 
   const hairline = themeColorWithAlpha(theme.foreground, theme.appearance === "dark" ? 0.1 : 0.08);
-  const runtimeLabel = RUNTIME_MODE_CHOICES.find(
-    (choice) => choice.mode === state.runtimeMode,
-  )?.label;
+  const runtimeMode =
+    state.runtimeMode === undefined
+      ? undefined
+      : broadestRuntimeModeWithin(
+          state.runtimeMode,
+          state.runtimeModes.map((choice) => choice.mode),
+        );
+  const runtimeLabel = RUNTIME_MODE_CHOICES.find((choice) => choice.mode === runtimeMode)?.label;
   const runtimeTitle = m(msg({ context: "agent permission mode setting" })`Runtime`);
 
   const rows: Array<{ readonly key: string; readonly node: ReactNode }> = [];
@@ -694,11 +699,11 @@ function OptionsCardView(props: { readonly state: OptionsState; readonly bottomI
       node: (
         <OptionMenuRow
           label={runtimeTitle}
-          value={runtimeLabel === undefined ? state.runtimeMode : m(runtimeLabel)}
+          value={runtimeLabel === undefined ? (runtimeMode ?? "") : m(runtimeLabel)}
           items={state.runtimeModes.map((choice) => ({
             id: choice.mode,
             title: m(choice.label),
-            on: choice.mode === state.runtimeMode,
+            on: choice.mode === runtimeMode,
           }))}
           onSelect={(id) => {
             const choice = state.runtimeModes.find((candidate) => candidate.mode === id);
